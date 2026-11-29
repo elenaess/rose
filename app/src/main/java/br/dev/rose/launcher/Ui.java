@@ -16,26 +16,28 @@ final class Ui {
     static final int MILK = 0xffffeef3, MUTE = 0xff684957, BORDER = 0xffddb0be;
     static final int FULL = -1, WRAP = -2;
     final Context c;
+    boolean modern;
     Ui(Context context) { c = context; }
     int dp(float x) { return Math.round(x * c.getResources().getDisplayMetrics().density); }
     int dim(int x) { return x < 0 ? x : dp(x); }
     GradientDrawable shape(int color, int radius, int line) {
         GradientDrawable d = new GradientDrawable();
-        d.setColor(color); d.setCornerRadius(0);
+        d.setColor(color); d.setCornerRadius(modern?dp(radius):0);
         if (line != 0) d.setStroke(dp(1), line);
         return d;
     }
     GradientDrawable titleBar(int color) {
+        if(modern)return shape(0xffffe4ef,16,0);
         GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,new int[]{0xffffeef5,color});
         d.setStroke(dp(1),WINE);return d;
     }
     void action(View view, int color, int radius, Runnable run) {
-        view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x32753851), shape(color,0,color==0?0:BORDER), shape(Color.WHITE,0,0)));
+        view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x32753851), shape(color,radius,modern?0:color==0?0:BORDER), shape(Color.WHITE,radius,0)));
         view.setOnClickListener(v -> run.run());
         view.setFocusable(true);
     }
     void flatAction(View view,int color,Runnable run){
-        view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x30753851),shape(color,0,0),shape(Color.WHITE,0,0)));
+        view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x30753851),shape(color,modern?18:0,0),shape(Color.WHITE,modern?18:0,0)));
         view.setOnClickListener(v->run.run());view.setFocusable(true);
         view.setOnTouchListener((v,event)->{
             if(android.animation.ValueAnimator.areAnimatorsEnabled()){
