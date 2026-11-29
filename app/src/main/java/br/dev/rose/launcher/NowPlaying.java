@@ -27,12 +27,13 @@ final class NowPlaying {
     boolean listening;
     NowPlaying(Activity activity,Ui ui,int accent,int surface,AppWidgetHost widgetHost,AppWidgetManager widgetManager,SharedPreferences preferences){
         host=activity;u=ui;this.accent=accent;widgets=widgetHost;manager=widgetManager;prefs=preferences;
-        view=u.box(true);view.setBackground(u.shape(surface,0,BORDER));
+        view=u.box(true);view.setBackground(u.shape(surface,u.modern?24:0,u.modern?0:BORDER));
         header=u.box(false);u.pad(header,6,0,3,0);header.setBackground(u.titleBar(accent));
+        if(u.modern)u.pad(header,12,0,6,0);
         header.addView(u.glyph(R.drawable.ic_heart,WINE),u.lp(16,16));u.gap(header,5);
         header.addView(u.text("Em reprodução",12,WINE,"sans-serif-medium"),new LinearLayout.LayoutParams(0,WRAP,1));
         header.addView(u.iconButton(R.drawable.ic_ellipsis,"Escolher widget",WINE,accent,14,this::options),u.lp(28,30));
-        view.addView(header,u.lp(FULL,30));
+        view.addView(header,u.lp(FULL,u.modern?42:30));
         body=u.box(true);view.addView(body,u.lp(FULL,WRAP));
         render();
     }
@@ -46,7 +47,7 @@ final class NowPlaying {
             try{
                 AppWidgetHostView w=widgets.createView(host,id,info);
                 w.setPadding(0,0,0,0);
-                int width=Math.max(150,Math.min(218,host.getResources().getConfiguration().screenWidthDp-18));
+                int width=u.modern?Math.max(150,host.getResources().getConfiguration().screenWidthDp-40):Math.max(150,Math.min(218,host.getResources().getConfiguration().screenWidthDp-18));
                 int h=Math.max(76,Math.min(150,(int)(info.minHeight/host.getResources().getDisplayMetrics().density)));
                 body.addView(w,u.lp(FULL,h));
                 w.updateAppWidgetSize(null,width,h,width,h);
