@@ -1,7 +1,5 @@
-# Sakura 2.0 & Launcher estelar
+# Sakura 2.0.1 & Launcher estelar
 
-Sakura 2.0.0: home moderna inspirada em interfaces mobile com papel de parede do sistema, cartões rosa translúcidos, dock, gaveta de grade reciclada, busca local por nomes e categorias, Shelf com atalhos e acesso ao assistente configurado no Android. O modo clássico continua em Aparência > Estilo da home. Segure um app para fixá-lo. Deslize para cima a partir do dock para abrir a gaveta. A versão estelar não foi alterada.
+O desktop Linux do Sakura está de volta: atalhos com nomes, painel de mídia móvel, terminal, barra de tarefas rosa e menu. Acabamentos discretos inspirados em interfaces OnePlus: janelas arredondadas, barra flutuante, gaveta em grade (lista opcional em Aparência), gesto para abrir a gaveta e transições nativas de 90 ms. Papel de parede do sistema. Sem painel genérico de IA; acesso opcional ao assistente do Android em Aparência. A barra de status nativa é o padrão para novas instalações; a central Sakura continua opcional. O pacote Android e preferências de atalhos foram preservados. A versão estelar não foi alterada.
 
-A busca inteligente é heurística local, não um LLM. O assistente é o do Android, não um chatbot incorporado. O visual usa transparência, sem desfoque de GPU permanente. As animações respeitam as configurações do sistema; 120 Hz depende da ROM e do aparelho.
-
-[Baixar em Actions](https://github.com/elenaess/rose/actions). Use o artefato Sakura-APK após uma compilação bem-sucedida. Atualizações de APK exigem a mesma assinatura da instalação anterior.
+[Compilações](https://github.com/elenaess/rose/actions). Baixe Sakura-APK de uma execução bem-sucedida. A fluidez real e os gestos precisam de teste no dispositivo. Atualizações exigem a mesma assinatura.
